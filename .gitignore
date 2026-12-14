@@ -1,0 +1,6 @@
+node_modules/
+.keys.testnet.json
+*.secret
+.env
+github-credentials.txt
+prize-wallet.secret.json
