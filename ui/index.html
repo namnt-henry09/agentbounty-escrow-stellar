@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AgentBounty Escrow — Stellar testnet</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 760px; padding: 0 1rem; color: #111; }
+  h1 { font-size: 1.4rem; } .sub { color: #555; }
+  .card { border: 1px solid #ddd; border-radius: 10px; padding: 1rem 1.2rem; margin: 1rem 0; }
+  code { font-size: .8rem; word-break: break-all; }
+  .ok { color: #0a7d2c; font-weight: 600; } .muted { color: #777; }
+  input { width: 100%; padding: .5rem; font-family: monospace; font-size: .8rem; }
+  button { padding: .5rem 1rem; margin-top: .5rem; cursor: pointer; }
+</style>
+</head>
+<body>
+<h1>AgentBounty Escrow</h1>
+<p class="sub">Micro-bounty escrow for AI agents on Stellar. Each bounty is locked in a
+2-of-3 multisig escrow (sponsor + agent + arbiter); proof-of-work hashes and agent
+reputation live on-chain. Data below is read live from Horizon testnet.</p>
+
+<div class="card">
+  <h3>Look up an account</h3>
+  <input id="addr" placeholder="G... (escrow, agent, or registry account)">
+  <button onclick="lookup()">Fetch from Horizon testnet</button>
+  <div id="out"></div>
+</div>
+
+<div class="card">
+  <h3>How a bounty flows</h3>
+  <ol>
+    <li>Sponsor funds a fresh escrow account; its master key is disabled and replaced by 2-of-3 multisig.</li>
+    <li>Agent does the work and anchors a SHA-256 proof hash on its account.</li>
+    <li>Release: sponsor + agent sign, agent is paid. Refund after deadline: sponsor + arbiter sign.</li>
+    <li>Escrow account is merged away (reserve reclaimed); registry bumps the agent's reputation.</li>
+  </ol>
+  <p class="muted">Run <code>npm run demo</code> to execute the full flow on testnet and print tx hashes.</p>
+</div>
+
+<script>
+async function lookup() {
+  const addr = document.getElementById('addr').value.trim();
+  const out = document.getElementById('out');
+  out.innerHTML = '<p class="muted">Loading…</p>';
+  try {
+    const r = await fetch('https://horizon-testnet.stellar.org/accounts/' + encodeURIComponent(addr));
+    if (!r.ok) { out.innerHTML = '<p>Account not found (merged away or never created).</p>'; return; }
+    const a = await r.json();
+    const xlm = a.balances.find(b => b.asset_type === 'native')?.balance ?? '0';
+    const signers = a.signers.map(s => `<li><code>${s.key}</code> weight ${s.weight}</li>`).join('');
+    const data = Object.entries(a.data_attr || {}).map(([k, v]) =>
+      `<li><code>${k}</code> = <code>${atob(v)}</code></li>`).join('') || '<li class="muted">none</li>';
+    out.innerHTML = `
+      <p>Balance: <span class="ok">${xlm} XLM</span> · thresholds
+      low/med/high = ${a.thresholds.low_threshold}/${a.thresholds.med_threshold}/${a.thresholds.high_threshold}</p>
+      <p>Signers:</p><ul>${signers}</ul>
+      <p>Data entries:</p><ul>${data}</ul>`;
+  } catch (e) {
+    out.innerHTML = '<p>Fetch failed: ' + e.message + '</p>';
+  }
+}
+</script>
+</body>
+</html>
