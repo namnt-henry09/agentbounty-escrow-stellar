@@ -1,0 +1,15 @@
+{
+  "name": "agentbounty-escrow-stellar",
+  "version": "0.1.0",
+  "description": "AgentBounty Escrow: micro-bounty escrow for AI agents on Stellar (2-of-3 multisig escrow, proof hashes, agent reputation registry)",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "demo": "node src/demo.js",
+    "test": "node --test test/escrow.test.js",
+    "ui": "node src/serve-ui.js"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^13.0.0"
+  }
+}
