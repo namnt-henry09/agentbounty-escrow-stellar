@@ -3,8 +3,8 @@
 **Name:** AgentBounty Escrow
 **Tagline:** Trust-minimized micro-bounty escrow for AI agents on Stellar — 2-of-3 multisig, no smart contract to audit.
 **Category/tags:** AI Agents, Payments, Escrow, Stellar, Multisig
-**Repo:** https://github.com/namnt-henry09/agentbounty-escrow-stellar *(pending push — see checklist)*
-**Demo video:** *(pending recording, script in DEMO-SCRIPT.md)*
+**Repo:** https://github.com/namnt-henry09/agentbounty-escrow-stellar
+**Demo video:** optional — full flow is reproducible with `npm run demo` (script in DEMO-SCRIPT.md)
 **Prize wallet (Stellar):** `GAPW7JLTPFLVKGWKHPAMOAPS4RUQ6THVCZCXEMP642A67RTRF25VOW3Y`
 
 ## Problem
@@ -43,14 +43,16 @@ Node.js (ESM), `@stellar/stellar-sdk` v13, Horizon testnet, node:test unit
 tests (5/5 pass), static UI reading Horizon live. `npm run demo` runs the full
 flow end-to-end on testnet.
 
-## Evidence (testnet, 2026-12-13)
-- Fund escrow 25 XLM: https://stellar.expert/explorer/testnet/tx/016630072370316ea81616aa83b2c85d25a412cbfdc408233ff7361bdf043405
-- Lock 2-of-3 multisig, master key disabled: https://stellar.expert/explorer/testnet/tx/45268ea2eba406594c2219592e1d56d74fb3d4df1fa9ace07ebf46ab476ce3bd
-- Proof-of-work hash anchored: https://stellar.expert/explorer/testnet/tx/a4f175938ee89acb53e6b31a222183c1a86f70201fd29bd34dd4b8980477c971
-- Release 25 XLM to agent (sponsor+agent): https://stellar.expert/explorer/testnet/tx/e32200632fa98ee8a0f924f35aaa1ce9bfa542b034fb6a038e56316fa0a09a08
-- Escrow merged, reserve reclaimed: https://stellar.expert/explorer/testnet/tx/cac8a2f36b6d1c9b276d008b1fd96977c3fdda5f9fc479d390ed8f13514e15df
-- Reputation registry updated: https://stellar.expert/explorer/testnet/tx/50a5e05da7197dd65de69d08f0980bebf008405ef4298eb8e7e7ad476d43ec20
-- Refund path 10 XLM (sponsor+arbiter): https://stellar.expert/explorer/testnet/tx/299c6a7d953c70dfb0330d5db3145ef80e60b98f94dcc117cb7bdec7592eed7a
+## Evidence (testnet, 2026-12-14)
+Fresh end-to-end run inside the submission window (`npm run demo`,
+2026-12-14T16:13:03Z; `npm test` 5/5 pass):
+- Fund escrow 25 XLM: https://stellar.expert/explorer/testnet/tx/bf8cbefbe57bf5e20db39d1d723a0db806e968221bc70a01f0ca28610c67fa45
+- Lock 2-of-3 multisig, master key disabled: https://stellar.expert/explorer/testnet/tx/fedb5339ebb25a57b14c2917e81fbfc8a413a65a39bc75a109e02d1713c022c5
+- Proof-of-work hash anchored: https://stellar.expert/explorer/testnet/tx/17dbd338fcdef51b74e9ec120fda3eb0edd1b2c3cc37248e8a552a65677c73a4
+- Release 25 XLM to agent (sponsor+agent): https://stellar.expert/explorer/testnet/tx/d3d44c65d1a143796cb10721aa30117fbbfabfe6944bf8b21ba367a8de147c04
+- Escrow merged, reserve reclaimed: https://stellar.expert/explorer/testnet/tx/3be09a7462410e0909aeba55baa98d5a5f88cdf5d6849410dcc49768e7662e8e
+- Reputation registry updated: https://stellar.expert/explorer/testnet/tx/63688559aac41c6788f631769ecad504e927feffa50d07034c72a480866e1f15
+- Refund path 10 XLM (sponsor+arbiter): https://stellar.expert/explorer/testnet/tx/50929bfc948a8ae3e50cde62fd3b265f8494fc2fcbfed80c0ebfa9769851d656
 
 Full account/tx list: EVIDENCE.md in repo.
 
