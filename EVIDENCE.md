@@ -1,6 +1,6 @@
 # Evidence — Stellar testnet run
 
-Run at 2026-12-13T04:59:57.052Z via `npm run demo`.
+Run at 2026-12-14T16:13:03.132Z via `npm run demo`.
 
 | Party | Account |
 |---|---|
@@ -8,18 +8,18 @@ Run at 2026-12-13T04:59:57.052Z via `npm run demo`.
 | agent | `GAUUQEFYN4L7WRYXNMFE4VRSNHASWYGWJJKVGXI3AHM5BIFHMH3ISLGA` |
 | arbiter | `GC7NAU65HBRILYEINOFDFMC6CI6UT3VNSFAV6ACFC7UQUY7VMOESERP4` |
 | registry | `GDZZRCMM5DFQYYR6CZV4KKC5DS64EWVATRD3XKEQIQAZ576BXIQUKQFU` |
-| escrow b1 | `GA3JB6HJO6NSPIJUKLRTP5KRBGPITLYRZFHYWDH6F2KAKSVSBVDDKU2Y` (merged) |
-| escrow b2 | `GBBQVGKSXVE75I72CAXJ7ZVMYKBX4JEAHTU2Q42YDH3L4KFIJPHJODA2` (merged) |
+| escrow b1 | `GC2XTV36RCOGJUDINHBZHRAZ5FA36GYYJAERCJMTYTTKMMRHXYL2AIUJ` (merged) |
+| escrow b2 | `GC2P4EVBKIIWZKI4CO7OVLQXJLIHDZVPW3OKRB5Z54BWIM3ABWHYBYUM` (merged) |
 
 | Step | Transaction |
 |---|---|
-| 1. Sponsor funds escrow | [016630072370…](https://stellar.expert/explorer/testnet/tx/016630072370316ea81616aa83b2c85d25a412cbfdc408233ff7361bdf043405) |
-| 2. Escrow locked as 2-of-3 multisig (master key disabled) | [45268ea2eba4…](https://stellar.expert/explorer/testnet/tx/45268ea2eba406594c2219592e1d56d74fb3d4df1fa9ace07ebf46ab476ce3bd) |
-| 3. Agent anchors proof-of-work hash on-chain | [a4f175938ee8…](https://stellar.expert/explorer/testnet/tx/a4f175938ee89acb53e6b31a222183c1a86f70201fd29bd34dd4b8980477c971) |
-| 4. Release 25 XLM to agent (sponsor + agent signatures) | [e32200632fa9…](https://stellar.expert/explorer/testnet/tx/e32200632fa98ee8a0f924f35aaa1ce9bfa542b034fb6a038e56316fa0a09a08) |
-| 5. Escrow account merged away, reserve reclaimed | [cac8a2f36b6d…](https://stellar.expert/explorer/testnet/tx/cac8a2f36b6d1c9b276d008b1fd96977c3fdda5f9fc479d390ed8f13514e15df) |
-| 6. Reputation registry updated | [50a5e05da719…](https://stellar.expert/explorer/testnet/tx/50a5e05da7197dd65de69d08f0980bebf008405ef4298eb8e7e7ad476d43ec20) |
-| 7. Sponsor funds escrow | [b081050bcd34…](https://stellar.expert/explorer/testnet/tx/b081050bcd343e8527090a68e4d93f92341bb2b42b5bb73393248575f059a213) |
-| 8. Escrow locked as 2-of-3 multisig | [82b6c9ec45df…](https://stellar.expert/explorer/testnet/tx/82b6c9ec45dfe367195857d26909b09962f66fd999e72c87a46a76b915f74c4d) |
-| 9. Refund 10 XLM to sponsor after deadline (sponsor + arbiter) | [299c6a7d953c…](https://stellar.expert/explorer/testnet/tx/299c6a7d953c70dfb0330d5db3145ef80e60b98f94dcc117cb7bdec7592eed7a) |
-| 10. Escrow account merged away, reserve reclaimed | [58ef8de211ef…](https://stellar.expert/explorer/testnet/tx/58ef8de211ef5dec388c1b612b502079ddc52d610115fa54fb4d4d522835e68f) |
+| 1. Sponsor funds escrow | [bf8cbefbe57b…](https://stellar.expert/explorer/testnet/tx/bf8cbefbe57bf5e20db39d1d723a0db806e968221bc70a01f0ca28610c67fa45) |
+| 2. Escrow locked as 2-of-3 multisig (master key disabled) | [fedb5339ebb2…](https://stellar.expert/explorer/testnet/tx/fedb5339ebb25a57b14c2917e81fbfc8a413a65a39bc75a109e02d1713c022c5) |
+| 3. Agent anchors proof-of-work hash on-chain | [17dbd338fcde…](https://stellar.expert/explorer/testnet/tx/17dbd338fcdef51b74e9ec120fda3eb0edd1b2c3cc37248e8a552a65677c73a4) |
+| 4. Release 25 XLM to agent (sponsor + agent signatures) | [d3d44c65d1a1…](https://stellar.expert/explorer/testnet/tx/d3d44c65d1a143796cb10721aa30117fbbfabfe6944bf8b21ba367a8de147c04) |
+| 5. Escrow account merged away, reserve reclaimed | [3be09a746241…](https://stellar.expert/explorer/testnet/tx/3be09a7462410e0909aeba55baa98d5a5f88cdf5d6849410dcc49768e7662e8e) |
+| 6. Reputation registry updated | [63688559aac4…](https://stellar.expert/explorer/testnet/tx/63688559aac41c6788f631769ecad504e927feffa50d07034c72a480866e1f15) |
+| 7. Sponsor funds escrow | [9b931edffc79…](https://stellar.expert/explorer/testnet/tx/9b931edffc791f184c4c901df5a90f65e1f9f1e79b3d476b38f232c48755b94e) |
+| 8. Escrow locked as 2-of-3 multisig | [cf2490b368b3…](https://stellar.expert/explorer/testnet/tx/cf2490b368b39bd43811dad055a2bd1aafacf4e36d83dbdf9f4fc0a2c2c037e8) |
+| 9. Refund 10 XLM to sponsor after deadline (sponsor + arbiter) | [50929bfc948a…](https://stellar.expert/explorer/testnet/tx/50929bfc948a8ae3e50cde62fd3b265f8494fc2fcbfed80c0ebfa9769851d656) |
+| 10. Escrow account merged away, reserve reclaimed | [6dd1137188fa…](https://stellar.expert/explorer/testnet/tx/6dd1137188fa1b375837383a8b562b7579ae0d7011b035e44beb652310df5ebe) |
